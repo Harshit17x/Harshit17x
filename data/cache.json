@@ -1,20 +1,11 @@
 {
  "totals": {
   "followers": 6,
-  "contributions": 456,
+  "contributions": 459,
   "repos": 20,
   "stars": 4
  },
  "weeks": [
-  [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   [
    0,
    0,
@@ -481,29 +472,38 @@
    12,
    2,
    1,
-   3
+   6
+  ],
+  [
+   0,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "languages": [
   {
    "name": "HTML",
-   "share": 0.39553300313279227
-  },
-  {
-   "name": "JavaScript",
-   "share": 0.18473107863310217
+   "share": 0.38449796779027456
   },
   {
    "name": "TypeScript",
-   "share": 0.16451503333234604
+   "share": 0.18185353539824883
+  },
+  {
+   "name": "JavaScript",
+   "share": 0.17962370535403252
   },
   {
    "name": "C#",
-   "share": 0.1489368795969676
+   "share": 0.1447807103476601
   },
   {
    "name": "Python",
-   "share": 0.05024129105444381
+   "share": 0.05312976464551711
   }
  ],
  "featured": [
