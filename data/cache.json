@@ -1,9 +1,9 @@
 {
  "totals": {
-  "followers": 6,
-  "contributions": 459,
-  "repos": 20,
-  "stars": 4
+  "followers": 7,
+  "contributions": 497,
+  "repos": 21,
+  "stars": 8
  },
  "weeks": [
   [
@@ -476,8 +476,8 @@
   ],
   [
    0,
-   0,
-   null,
+   2,
+   36,
    null,
    null,
    null,
@@ -487,23 +487,23 @@
  "languages": [
   {
    "name": "HTML",
-   "share": 0.38449796779027456
+   "share": 0.3703923823851295
   },
   {
    "name": "TypeScript",
-   "share": 0.18185353539824883
+   "share": 0.19286245687255157
   },
   {
    "name": "JavaScript",
-   "share": 0.17962370535403252
+   "share": 0.19191539371377558
   },
   {
    "name": "C#",
-   "share": 0.1447807103476601
+   "share": 0.13945208406913265
   },
   {
    "name": "Python",
-   "share": 0.05312976464551711
+   "share": 0.05117433384688201
   }
  ],
  "featured": [
@@ -520,10 +520,10 @@
    "name": "Slop-Drift",
    "description": "drift a rally hatch up mussoorie",
    "url": "https://github.com/Harshit17x/Slop-Drift",
-   "stars": 0,
+   "stars": 1,
    "language": "JavaScript",
    "homepage": "https://slop-drift.vercel.app",
-   "updated": "Dec 2"
+   "updated": "Dec 8"
   },
   {
    "name": "Mafiaaaaaakhelo",
@@ -546,6 +546,13 @@
  ],
  "more": [
   {
+   "name": "vetdock",
+   "description": "Local, zero-login security scanner for AI-built apps & MCP servers. Catches leaked keys, open Supabase RLS, and poisoned tools.",
+   "url": "https://github.com/Harshit17x/vetdock",
+   "stars": 3,
+   "language": "TypeScript"
+  },
+  {
    "name": "Diskatlas",
    "description": "Local-first,  disk space analyzer and developer storage cleaner for macOS, Windows, and Linux. ",
    "url": "https://github.com/Harshit17x/Diskatlas",
@@ -558,13 +565,6 @@
    "url": "https://github.com/Harshit17x/Nitro-Drift",
    "stars": 2,
    "language": "C#"
-  },
-  {
-   "name": "Steal-Dash",
-   "description": "",
-   "url": "https://github.com/Harshit17x/Steal-Dash",
-   "stars": 0,
-   "language": "TypeScript"
   }
  ]
 }
