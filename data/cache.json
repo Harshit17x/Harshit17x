@@ -1,8 +1,8 @@
 {
  "totals": {
   "followers": 7,
-  "contributions": 512,
-  "repos": 21,
+  "contributions": 565,
+  "repos": 22,
   "stars": 8
  },
  "weeks": [
@@ -481,29 +481,29 @@
    1,
    11,
    3,
-   null
+   53
   ]
  ],
  "languages": [
   {
    "name": "HTML",
-   "share": 0.3647010562517505
+   "share": 0.3553176429473021
   },
   {
    "name": "JavaScript",
-   "share": 0.20324442501348533
+   "share": 0.20911418303091897
   },
   {
    "name": "TypeScript",
-   "share": 0.190393890170495
+   "share": 0.1996330360459143
   },
   {
    "name": "C#",
-   "share": 0.13730929599084604
+   "share": 0.13377645764903562
   },
   {
    "name": "Python",
-   "share": 0.05038800101282414
+   "share": 0.049091565395259294
   }
  ],
  "featured": [
@@ -523,7 +523,7 @@
    "stars": 1,
    "language": "JavaScript",
    "homepage": "https://slop-drift.vercel.app",
-   "updated": "Dec 11"
+   "updated": "Dec 12"
   },
   {
    "name": "Mafiaaaaaakhelo",
