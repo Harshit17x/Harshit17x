@@ -3,7 +3,7 @@ import { readdir, readFile, access } from 'node:fs/promises';
 import { XMLValidator } from 'fast-xml-parser';
 
 const root = new URL('../', import.meta.url);
-const BUDGET_KB = { header: 900, default: 300 };
+const BUDGET_KB = 300;
 const problems = [];
 
 const files = (await readdir(new URL('generated/', root))).filter((f) => f.endsWith('.svg'));
@@ -14,8 +14,10 @@ for (const f of files) {
   const valid = XMLValidator.validate(text);
   if (valid !== true) problems.push(`${f}: invalid XML (${valid.err.msg} at line ${valid.err.line})`);
   const kb = Buffer.byteLength(text) / 1024;
-  const budget = f.startsWith('header') ? BUDGET_KB.header : BUDGET_KB.default;
-  if (kb > budget) problems.push(`${f}: ${kb.toFixed(0)} KB is over the ${budget} KB budget`);
+  if (kb > BUDGET_KB) problems.push(`${f}: ${kb.toFixed(0)} KB is over the ${BUDGET_KB} KB budget`);
+  // A gradient or filter that isn't defined leaves its shape invisible, with no other warning.
+  const ids = new Set([...text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, id] of text.matchAll(/url\(#([^)]+)\)/g)) if (!ids.has(id)) problems.push(`${f}: nothing has the id ${id}`);
   // GitHub's image sandbox blocks external loads, so anything not inline or a local #id would break.
   for (const m of text.matchAll(/(?:href|src)\s*=\s*"([^"]*)"|url\(\s*['"]?([^'")]*)/g)) {
     const ref = m[1] ?? m[2];

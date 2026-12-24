@@ -1,8 +1,8 @@
 {
-  "name": "dither-sky-profile",
+  "name": "toy-profile",
   "private": true,
   "type": "module",
-  "description": "Generated pixel-dither GitHub profile README",
+  "description": "A plush toy for my GitHub profile whose mood follows my commits",
   "engines": {
     "node": ">=20"
   },
@@ -12,11 +12,8 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@fontsource/geist": "^5.3.0",
-    "@fontsource/geist-mono": "^5.3.0",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
     "fast-xml-parser": "^5.12.1",
-    "sharp": "^0.35.5",
-    "simple-icons": "^16.38.1",
     "subset-font": "^2.9.0"
   }
 }

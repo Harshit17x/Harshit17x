@@ -5,12 +5,12 @@ import subsetFont from 'subset-font';
 
 const modules = new URL('../../node_modules/', import.meta.url);
 
-// Geist and Geist Mono, SIL OFL 1.1; their licences ship inside the @fontsource packages.
+// Bricolage Grotesque, SIL OFL 1.1; the licence ships inside the @fontsource package.
+const file = (weight) => `@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-${weight}-normal`;
 export const FONTS = {
-  sans: { family: 'Card Sans', weight: 400, file: '@fontsource/geist/files/geist-latin-400-normal' },
-  sansBold: { family: 'Card Sans', weight: 600, file: '@fontsource/geist/files/geist-latin-600-normal' },
-  mono: { family: 'Card Mono', weight: 400, file: '@fontsource/geist-mono/files/geist-mono-latin-400-normal' },
-  monoBold: { family: 'Card Mono', weight: 500, file: '@fontsource/geist-mono/files/geist-mono-latin-500-normal' },
+  regular: { family: 'Card', weight: 400, file: file(400) },
+  semi: { family: 'Card', weight: 600, file: file(600) },
+  bold: { family: 'Card', weight: 700, file: file(700) },
 };
 
 // Embed only the glyphs a card uses, as a base64 @font-face rule. SVGs in READMEs cannot load external fonts.

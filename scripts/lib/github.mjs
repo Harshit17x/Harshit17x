@@ -1,127 +1,45 @@
-// GitHub data for the signal and project cards. Falls back to data/cache.json when offline or without a token.
+// The contribution calendar. Falls back to data/cache.json when offline or without a token.
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const QUERY = `query($login: String!) {
-  user(login: $login) {
-    followers { totalCount }
-    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100,
-                 orderBy: { field: STARGAZERS, direction: DESC }) {
-      totalCount
-      nodes {
-        name description url homepageUrl pushedAt stargazerCount
-        primaryLanguage { name }
-        languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } }
-      }
-    }
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { contributionCount weekday } }
-      }
-    }
-  }
-}`;
+const QUERY = `query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
+  weeks { contributionDays { date contributionCount } } } } } }`;
 
 function token() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
   try {
-    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   } catch {
-    return null;
+    return '';
   }
 }
 
-async function graphql(tok, variables) {
+async function fetchDays(tok, login) {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
-    headers: { Authorization: `bearer ${tok}`, 'Content-Type': 'application/json', 'User-Agent': 'dither-sky-profile' },
-    body: JSON.stringify({ query: QUERY, variables }),
+    headers: { authorization: `bearer ${tok}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ query: QUERY, variables: { login } }),
   });
-  if (!res.ok) throw new Error(`GitHub API answered ${res.status}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = await res.json();
-  if (json.errors) throw new Error(json.errors.map((e) => e.message).join('; '));
-  if (!json.data?.user) throw new Error(`no GitHub user named ${variables.login}`);
-  return json.data.user;
+  if (!json.data?.user) throw new Error(json.errors?.[0]?.message ?? `no GitHub user "${login}"`);
+  return json.data.user.contributionsCollection.contributionCalendar.weeks
+    .flatMap((w) => w.contributionDays)
+    .map((d) => ({ date: d.date, count: d.contributionCount }));
 }
 
-const shortDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
-
-export async function summarise(user, featuredConfig, moreConfig = []) {
-  const repos = user.repositories.nodes;
-  const sizes = new Map();
-  for (const r of repos) for (const e of r.languages.edges) sizes.set(e.node.name, (sizes.get(e.node.name) ?? 0) + e.size);
-  const totalSize = [...sizes.values()].reduce((a, b) => a + b, 0) || 1;
-  const languages = [...sizes]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([name, size]) => ({ name, share: size / totalSize }));
-
-  const find = (name) => {
-    const repo = repos.find((r) => r.name.toLowerCase() === name.toLowerCase());
-    if (!repo) throw new Error(`featured repo "${name}" is not among your public, non-fork repos: ${repos.map((r) => r.name).join(', ')}`);
-    return repo;
-  };
-  const brief = (repo, description) => ({
-    name: repo.name,
-    description: description || repo.description || '',
-    url: repo.url,
-    stars: repo.stargazerCount,
-    language: repo.primaryLanguage?.name ?? '',
-  });
-
-  const featured = [];
-  for (const f of featuredConfig) {
-    const repo = find(f.repo);
-    featured.push({
-      ...brief(repo, f.description),
-      homepage: repo.homepageUrl || '',
-      updated: shortDate(repo.pushedAt),
-    });
-  }
-
-  const taken = new Set(featured.map((f) => f.name));
-  const more = moreConfig.length
-    ? moreConfig.map((name) => brief(find(name)))
-    : repos.filter((r) => !taken.has(r.name) && r.name.toLowerCase() !== user.login?.toLowerCase()).slice(0, 3).map((r) => brief(r));
-
-  const cal = user.contributionsCollection.contributionCalendar;
-  return {
-    totals: {
-      followers: user.followers.totalCount,
-      contributions: cal.totalContributions,
-      repos: user.repositories.totalCount,
-      stars: repos.reduce((a, r) => a + r.stargazerCount, 0),
-    },
-    // One array of 7 per week, indexed by weekday (0 = Sunday); null where the week is partial.
-    weeks: cal.weeks.map((w) => {
-      const days = Array(7).fill(null);
-      for (const d of w.contributionDays) days[d.weekday] = d.contributionCount;
-      return days;
-    }),
-    languages,
-    featured,
-    more,
-  };
-}
-
-export async function loadGithubData(config, cacheUrl) {
+export async function loadDays(login, cacheUrl) {
   const tok = token();
-  if (tok) {
-    try {
-      const user = await graphql(tok, { login: config.github.username });
-      const data = await summarise({ ...user, login: config.github.username }, config.github.featuredRepos, config.github.moreRepos ?? []);
-      await mkdir(new URL('./', cacheUrl), { recursive: true });
-      await writeFile(cacheUrl, `${JSON.stringify(data, null, 1)}\n`);
-      return data;
-    } catch (e) {
-      if (/featured repo/.test(e.message)) throw e; // a config mistake, not a network one
-      console.warn(`GitHub fetch failed (${e.message}); using data/cache.json`);
-    }
-  }
   try {
-    return JSON.parse(await readFile(cacheUrl, 'utf8'));
-  } catch {
-    throw new Error('No GitHub data: sign in with `gh auth login` or set GITHUB_TOKEN, then build again.');
+    if (!tok) throw new Error('no GitHub token');
+    const days = await fetchDays(tok, login);
+    await mkdir(new URL('./', cacheUrl), { recursive: true });
+    await writeFile(cacheUrl, `${JSON.stringify({ login, days })}\n`);
+    return days;
+  } catch (e) {
+    const cache = await readFile(cacheUrl, 'utf8').then(JSON.parse).catch(() => null);
+    if (cache?.login !== login) throw new Error(`GitHub fetch failed (${e.message}) and data/cache.json has nothing for ${login}`);
+    console.warn(`GitHub fetch failed (${e.message}); using data/cache.json`);
+    return cache.days;
   }
 }

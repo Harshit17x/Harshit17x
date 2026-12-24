@@ -1,54 +1,7 @@
 {
-  "github": {
-    "username": "Harshit17x",
-    "featuredRepos": [
-      { "repo": "harshit-owc26", "title": "portfolio", "shot": "assets/shots/portfolio.jpg", "tag": "web", "description": "my portfolio, a garden of files" },
-      { "repo": "Slop-Drift", "title": "slop drift", "shot": "assets/shots/slop.jpg", "tag": "web game", "description": "drift a rally hatch up mussoorie" },
-      { "repo": "Mafiaaaaaakhelo", "title": "mafia khelo", "shot": "assets/shots/mafia.jpg", "tag": "multiplayer", "description": "midnight city mafia, 5-16 players" },
-      { "repo": "Saanjh", "title": "saanjh", "shot": "assets/shots/saanjh.jpg", "tag": "web app", "description": "shared medicine care for elders" }
-    ],
-    "moreRepos": []
-  },
-  "profile": {
-    "name": "harshit",
-    "intro": "Developer building local-first tools and small games.",
-    "now": "shipping Slop-Drift",
-    "mark": "building",
-    "status": "active",
-    "focus": "tools"
-  },
-  "links": [
-    { "label": "github", "url": "https://github.com/Harshit17x" },
-    { "label": "repos", "url": "https://github.com/Harshit17x?tab=repositories" },
-    { "label": "email", "url": "mailto:you@example.com" },
-    { "label": "website", "url": "https://example.com" }
-  ],
-  "stack": {
-    "languages": ["typescript", "javascript", "C#", "python", "html5", "css"],
-    "frontend": ["react", "nextdotjs", "tailwindcss", "vite"],
-    "games / graphics": ["unity", "threedotjs", "blender"],
-    "tools": ["git", "githubactions", "nodedotjs", "docker", "vercel", "claude"]
-  },
-  "theme": {
-    "dark": {
-      "page": "#111111", "panel": "#161616", "well": "#202020", "line": "#2c2c2c",
-      "text1": "#f2f2f2", "text2": "#bdbdbd", "text3": "#8a8a8a",
-      "accent": "#3b9eff", "onAccent": "#03101d",
-      "ramp": ["#161616", "#1a1f26", "#202833", "#2a3644", "#364657", "#4a5d73", "#0e3a6e", "#1661b8", "#3b9eff", "#a8d4ff"],
-      "accentSteps": 4
-    },
-    "light": {
-      "page": "#f4f4f2", "panel": "#ffffff", "well": "#efefec", "line": "#dcdcd7",
-      "text1": "#161616", "text2": "#444444", "text3": "#767676",
-      "accent": "#1f6fd1", "onAccent": "#ffffff",
-      "ramp": ["#ffffff", "#f1f3f6", "#e4e8ee", "#d3d9e2", "#bcc5d1", "#a2adbc", "#bcdcff", "#7cb8ff", "#2f86e8", "#1a5fb4"],
-      "accentSteps": 4
-    }
-  },
-  "effects": {
-    "seed": 7
-  },
-  "motion": {
-    "bandSeconds": 120
-  }
+  "username": "Harshit17x",
+  "name": "Harshit Bisht",
+  "role": "builds local-first tools and small games",
+  "now": "cs @ rru, shipping Slop Drift",
+  "toy": "bunny"
 }
