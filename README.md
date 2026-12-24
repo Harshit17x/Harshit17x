@@ -2,8 +2,8 @@
 <sub>That's Malai. My commits are the food, so no commits means a hungry bunny. Each stalk is one of my last seven days.</sub>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./generated/toy-dark.svg?v=b536664f5b">
-  <img src="./generated/toy-light.svg?v=b536664f5b" width="100%" alt="Malai, a plush toy whose mood follows my commits">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/toy-dark.svg?v=3afe608453">
+  <img src="./generated/toy-light.svg?v=3afe608453" width="100%" alt="Malai, a plush toy whose mood follows my commits">
 </picture>
 <!-- toy:end -->
 
